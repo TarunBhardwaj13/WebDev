@@ -117,19 +117,38 @@
 // }
 
 
-const express = require("express");
-const app = express();
+// const express = require("express");
+// const app = express();
 
-// Import Student router
-const studentRouter = require("./route/Student");
+// // Import Student router
+// const studentRouter = require("./route/Student");
 
-// Connect router
-app.use("/student", studentRouter);
+// // Connect router
+// app.use("/student", studentRouter);
 
-// Start server
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
-});
+// // Start server
+// app.listen(3000, () => {
+//     console.log("Server running on port 3000");
+// });
+
+
+const mongoose = require('mongoose');
+require('dotenv').config();
+
+const connectDB = async () => {
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+
+        console.log("MongoDB Connected Successfully!");
+    } 
+    catch (error) {
+        console.log("MongoDB Connection Failed:", error.message);
+        process.exit(1);
+    }
+};
+
+module.exports = connectDB;
+
 
 
 
